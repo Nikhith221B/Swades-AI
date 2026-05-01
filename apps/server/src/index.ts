@@ -3,8 +3,13 @@ import { env } from "@test-evals/env/server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { runsRouter } from "./routes/runs";
+import { compareRouter } from "./routes/compare";
 
 const app = new Hono();
+
+app.route("/api/v1/runs", runsRouter);
+app.route("/api/v1/compare", compareRouter);
 
 app.use(logger());
 app.use(
@@ -12,7 +17,7 @@ app.use(
   cors({
     origin: env.CORS_ORIGIN,
     allowMethods: ["GET", "POST", "OPTIONS"],
-    allowHeaders: ["Content-Type", "Authorization"],
+    allowHeaders: ["Content-Type", "Authorization", "Cookie"],
     credentials: true,
   }),
 );

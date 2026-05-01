@@ -53,3 +53,16 @@ lerna-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Next.js
+.next
+out
+.vercel
+
+# Ensure nested ignores always apply
+**/node_modules/
+**/.next/
+
+# Env (harden)
+.env.*
+!.env.example
